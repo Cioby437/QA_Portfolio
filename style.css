@@ -1,0 +1,96 @@
+@font-face{font-family:"Fira Sans";font-weight:400;src:url(assets/fonts/FiraSans-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:600;src:url(assets/fonts/FiraSans-SemiBold.woff) format("woff");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:800;src:url(assets/fonts/FiraSans-ExtraBold.woff) format("woff");font-display:swap}
+:root{--ink:#1b2350;--text:#2b3152;--soft:#5a6080;--line:#cfd4e6;--sky:#cfe6f2;--collider:#00a34f;--link:#2440b8;
+--critical:#8c1020;--high:#b8232f;--medium:#94560a;--low:#1b7540}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:400 1.0625rem/1.55 "Fira Sans",system-ui,sans-serif}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3,h4,p,ol,dl,dd,figure{margin:0}
+h1,h2,h3{color:var(--ink);font-weight:800;line-height:1.15;text-wrap:balance}
+h2{font-size:1.75rem}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--collider);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+
+/* Hero: the title has a collider that is larger than its art, like the Crabvania bug */
+.hero{background:var(--sky);padding:5.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2.75rem,10.5vw,7.5rem);letter-spacing:-.035em;line-height:1}
+.art{position:relative;display:inline-block}
+.collider{position:absolute;inset:-.14em -.3em -.2em -.1em;border:3px solid var(--collider);pointer-events:none;animation:drift .9s .4s cubic-bezier(.3,.8,.3,1) backwards}
+.collider::before,.collider::after{content:"";position:absolute;width:11px;height:11px;background:var(--collider);top:calc(50% - 5.5px)}
+.collider::before{left:-7px}.collider::after{right:-7px}
+@keyframes drift{from{inset:.1em 0 .02em 0}}
+.who{margin-top:3rem;font-size:1.375rem;color:var(--ink)}
+.links{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center}
+.btn{background:var(--ink);color:#fff;padding:.65rem 1.15rem;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--link)}
+
+main>section{padding-top:4.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem}
+.about p{margin-top:1rem}
+.rows{margin-top:1rem}
+.rows>div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+dt,h4{font-weight:600;color:var(--soft);font-size:1rem}
+
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1rem}
+.filter[hidden]{display:none}
+.filter button{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--line);padding:.35rem .85rem;cursor:pointer}
+.filter button:hover{border-color:var(--ink)}
+.filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;color:var(--soft);padding:.6rem 1rem .6rem 0;border-bottom:2px solid var(--ink)}
+td{padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.g{width:12rem}td.t{font-weight:600}td.c{width:11rem}td.s{width:7rem;padding-right:0}
+tbody tr:hover{background:#f1f7fb}
+.sev{font-weight:600;white-space:nowrap;color:var(--soft)}
+.sev-critical{color:var(--critical)}.sev-high{color:var(--high)}.sev-medium{color:var(--medium)}.sev-low{color:var(--low)}
+details{margin-top:1.5rem;max-width:42rem}
+summary{cursor:pointer;font-weight:600;color:var(--link)}
+
+.jump{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid var(--ink);margin-top:4rem}
+.jump div{display:flex;gap:.25rem 1.75rem;overflow-x:auto;padding:.85rem 0}
+.jump a{white-space:nowrap;font-weight:600}
+.jump a:last-child{margin-left:auto}
+.game,.report{scroll-margin-top:4.75rem}
+.game>header{display:grid;grid-template-columns:1fr 1fr;gap:1rem 4rem}
+.game>header h2{font-size:2.5rem;grid-column:1/-1;letter-spacing:-.02em}
+.facts>div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.15rem 0}
+.report{margin-top:2.5rem;border:1px solid var(--line);border-top:4px solid var(--ink);padding:1.5rem 1.75rem 1.25rem}
+.report:target{border-color:var(--collider);outline:2px solid var(--collider)}
+.report h3{font-size:1.375rem;max-width:46rem}
+.body{display:flex;justify-content:space-between;gap:2.5rem;margin-top:.5rem}
+.main{flex:1;min-width:0;max-width:40rem}
+.meta{display:flex;gap:1rem}
+.main h4{margin-top:1.1rem}
+ol{padding-left:1.3rem}li{padding-left:.25rem;margin-top:.2rem}
+figure{flex:0 0 400px;max-width:400px;margin-top:.4rem}
+img{display:block;width:100%;height:auto}
+figcaption{margin-top:.5rem;color:var(--soft);font-size:1rem}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2.5rem;margin-top:1.5rem}
+.results>div{border-top:3px solid var(--high);padding-top:.6rem}
+.results>div+div{border-color:var(--collider)}
+.foot{display:flex;flex-wrap:wrap;gap:.25rem 2.5rem;margin-top:1.25rem}
+.foot>div{display:flex;gap:.6rem}
+footer{margin-top:5rem;background:var(--sky);padding:2rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+
+@media (max-width:52rem){
+.hero{padding:3.5rem 0 2.5rem}
+.about,.game>header,.results{grid-template-columns:1fr}
+.body{flex-direction:column;gap:1.25rem}
+figure{flex:none;width:100%}
+.report{padding:1.25rem 1.1rem}
+.game>header h2{font-size:2rem}
+thead{position:absolute;left:-999px}
+tr{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+tr[hidden]{display:none}
+td,td.g,td.c,td.s{width:auto;padding:0;border:0}
+td.t{order:-1;grid-column:1/-1}td.g{grid-column:1/-1;color:var(--soft)}
+.jump a:last-child{margin-left:0}
+}
+@media (max-width:30rem){.rows>div{grid-template-columns:7rem 1fr}.foot>div{flex-wrap:wrap;gap:0 .6rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collider{animation:none}}
+@media print{.jump,.filter,.btn{display:none}.report{break-inside:avoid}}

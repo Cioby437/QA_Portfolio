@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toma Ciobotenco, QA Portfolio</title>
+<meta name="description" content="Bug reports by Toma Ciobotenco from exploratory test sessions on three public game prototypes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='5' width='7' height='7' fill='%231b2350'/%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='none' stroke='%2300a34f' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#summary">Skip to bug summary</a>
+<header class="hero"><div class="wrap">
+<h1><span class="art">QA Portfolio<i class="collider" aria-hidden="true"></i></span></h1>
+<p class="who">Toma Ciobotenco, application for Junior QA Tester at Amber</p>
+<p class="links"><a class="btn" href="Toma_Ciobotenco_QA_Portfolio.pdf">Open the PDF</a><a href="mailto:tomaciobotenco@gmail.com">tomaciobotenco@gmail.com</a><a href="https://www.linkedin.com/in/toma-ciobotenco-16a63126b/">LinkedIn</a></p>
+</div></header>
+<main class="wrap">
+<section class="about" aria-labelledby="h-about">
+<div><h2 id="h-about">About this portfolio</h2>
+<p>For this portfolio I did exploratory test sessions on three public game prototypes from itch.io and wrote a bug report for every issue I found, using one consistent template. Each report contains numbered steps to reproduce, current and expected results, severity, repro rate and video or screenshot evidence.</p>
+<p>I'm a 2026 Creative Media and Game Technologies graduate with hands-on experience in Unity, Unreal Engine 5 (Blueprints) and FMOD. Knowing how state machines, colliders and input systems are built helps me narrow down where a bug is likely coming from and write reports that developers can act on quickly.</p></div>
+<div><h2>Scope</h2><dl class="rows"><div><dt>Games tested</dt><dd>3 prototypes (PC, itch.io)</dd></div><div><dt>Issues reported</dt><dd>11 (incl. 1 design suggestion)</dd></div><div><dt>Test types</dt><dd>Exploratory, functional, usability</dd></div><div><dt>Test environment</dt><dd>Windows 11, Intel i7 12th gen, NVIDIA GeForce RTX 3060, 16 GB RAM, mouse</dd></div><div><dt>Test period</dt><dd>07.12.2026</dd></div></dl></div>
+</section>
+<section id="summary" aria-labelledby="h-sum">
+<h2 id="h-sum">Bug summary</h2>
+<div class="filter" role="group" aria-label="Filter by severity" hidden><button type="button" data-f="" aria-pressed="true">All 11</button><button type="button" data-f="High" aria-pressed="false">High 6</button><button type="button" data-f="Medium" aria-pressed="false">Medium 3</button><button type="button" data-f="Low" aria-pressed="false">Low 1</button><button type="button" data-f="Suggestion" aria-pressed="false">Suggestion 1</button></div>
+<table><thead><tr><th scope="col">Game</th><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Severity</th></tr></thead><tbody>
+<tr data-sev="High"><td class="g">Physics-based Sword Fighting Prototype</td><td class="t"><a href="#sword-camera-drift">[Camera] Camera pitch drifts down permanently after rapid vertical mouse movement</a></td><td class="c">Camera / Input</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="High"><td class="g">Physics-based Sword Fighting Prototype</td><td class="t"><a href="#sword-hit-registration">[Collision] Sword swings register no hits unless swung from corner to corner</a></td><td class="c">Collision</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="High"><td class="g">Physics-based Sword Fighting Prototype</td><td class="t"><a href="#sword-no-attack-animation">[Animation] Enemy deals damage without playing an attack animation</a></td><td class="c">Animation / Combat</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="Medium"><td class="g">Physics-based Sword Fighting Prototype</td><td class="t"><a href="#sword-enemy-guard">[AI] Enemy sword guard reacts slowly and doesn't match the player's sword</a></td><td class="c">AI / Animation</td><td class="s"><span class="sev sev-medium">Medium</span></td></tr>
+<tr data-sev="Medium"><td class="g">Crabvania</td><td class="t"><a href="#crabvania-staircase">[Physics] Player slowly slides down staircases after landing on them</a></td><td class="c">Physics / Movement</td><td class="s"><span class="sev sev-medium">Medium</span></td></tr>
+<tr data-sev="High"><td class="g">Crabvania</td><td class="t"><a href="#crabvania-platform-collider">[Collision] Platform colliders are larger than the platform art</a></td><td class="c">Collision</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="High"><td class="g">Crabvania</td><td class="t"><a href="#crabvania-enemy-hitbox">[Collision] Enemy attack hitboxes extend beyond the enemy sprite</a></td><td class="c">Collision / Combat</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="Suggestion"><td class="g">Crabvania</td><td class="t"><a href="#crabvania-item-select">[Suggestion] Items can be selected two ways (Q to cycle, number keys 1–3)</a></td><td class="c">UX / Design feedback</td><td class="s"><span class="sev sev-suggestion">Suggestion</span></td></tr>
+<tr data-sev="High"><td class="g">Strawberry Lands</td><td class="t"><a href="#strawberry-fence">[Movement] Player gets stuck in the falling state after landing on the fence</a></td><td class="c">Movement / State</td><td class="s"><span class="sev sev-high">High</span></td></tr>
+<tr data-sev="Low"><td class="g">Strawberry Lands</td><td class="t"><a href="#strawberry-hold-jump">[Input] Holding Space makes the player jump repeatedly</a></td><td class="c">Input / Movement</td><td class="s"><span class="sev sev-low">Low</span></td></tr>
+<tr data-sev="Medium"><td class="g">Strawberry Lands</td><td class="t"><a href="#strawberry-attack">[Combat] Holding Z keeps the character in the attack state</a></td><td class="c">Combat / State</td><td class="s"><span class="sev sev-medium">Medium</span></td></tr>
+</tbody></table>
+<details><summary>Severity scale used</summary><dl class="rows"><div><dt><span class="sev sev-critical">Critical</span></dt><dd>Crash, progression blocker or data loss</dd></div><div><dt><span class="sev sev-high">High</span></dt><dd>Core mechanic broken or unreliable; no reasonable workaround</dd></div><div><dt><span class="sev sev-medium">Medium</span></dt><dd>Feature works incorrectly but has a workaround</dd></div><div><dt><span class="sev sev-low">Low</span></dt><dd>Minor or cosmetic; little impact on play</dd></div><div><dt><span class="sev sev-suggestion">Suggestion</span></dt><dd>Possibly intended; flagged for design to confirm</dd></div></dl></details>
+</section>
+<nav class="jump" aria-label="Games"><div><a href="#sword">Physics-based Sword Fighting Prototype</a><a href="#crabvania">Crabvania</a><a href="#strawberry">Strawberry Lands</a><a href="#summary">Bug summary</a></div></nav>
+<section class="game" id="sword" aria-labelledby="h-sword">
+<header><h2 id="h-sword">Physics-based Sword Fighting Prototype</h2><p>First-person melee prototype where the sword follows the mouse. Focus of the session: mouse-to-sword input mapping, camera behaviour, hit registration and the arena enemy.</p><dl class="facts"><div><dt>Developer</dt><dd>markussecundus</dd></div><div><dt>Build</dt><dd>10.02.2024</dd></div><div><dt>Tested on</dt><dd>07.12.2026, 90 minute session</dd></div><div><dt>Platform</dt><dd>PC (Windows), mouse and keyboard</dd></div><div><dt>Game page</dt><dd><a href="https://markussecundus.itch.io/httpsgithubcommarkussecundusphysicsswordfight">Open on itch.io</a></dd></div></dl></header>
+<article class="report" id="sword-camera-drift">
+<h3>[Camera] Camera perspective continuously drifts down after every rapid vertical mouse movement</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Camera / Input</span></p>
+<h4>Prerequisites</h4><p>None. Reproducible right after launch.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game and wait in the starting area.</li><li>Move the mouse quickly up and down along the Y axis about 5 times.</li><li>Stop moving the mouse and look at the camera angle.</li></ol>
+</div></div>
+<div class="results"><div><h4>Current result</h4><p>The camera points lower after each fast movement and can't be brought back to its starting angle. If you keep repeating it, the camera ends up looking down at the ground.</p></div><div><h4>Expected result</h4><p>Camera pitch stays within its limits and returns to the angle the player aims at.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="sword-hit-registration">
+<h3>[Collision] Sword swings register no hits unless swung from corner to corner</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Collision</span></p>
+<h4>Prerequisites</h4><p>Enter the arena (hit the green button at the entrance).</p>
+<h4>Steps to reproduce</h4><ol><li>Swing the sword at the enemy with normal-length mouse movements.</li><li>Then move the cursor to a top corner and swing quickly to the opposite corner.</li></ol>
+</div><figure><img src="assets/evidence/sword-hit-registration.jpg" width="400" height="225" loading="lazy" alt="First-person view in the arena with the player&#x27;s sword raised and the enemy a few steps away"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>Normal swings register no hits. Only a fast corner-to-corner swing registers a hit.</p></div><div><h4>Expected result</h4><p>Any swing that visibly connects with the enemy registers a hit.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="sword-no-attack-animation">
+<h3>[Animation] Enemy deals damage without playing an attack animation</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Animation / Combat</span></p>
+<h4>Prerequisites</h4><p>Hit the green button at the arena entrance to start the fight.</p>
+<h4>Steps to reproduce</h4><ol><li>Stand within the enemy's reach.</li><li>Wait for the enemy to attack.</li></ol>
+</div><figure><img src="assets/evidence/sword-hit-registration.jpg" width="400" height="225" loading="lazy" alt="First-person view in the arena with the enemy standing within reach of the player"><figcaption>Same evidence as the previous report, because it exposes this bug too.</figcaption></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The player loses health, but the enemy plays no attack animation or motion, so the player gets no warning and can't react.</p></div><div><h4>Expected result</h4><p>Each enemy attack plays a readable wind-up and swing before damage is dealt.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="sword-enemy-guard">
+<h3>[AI] Enemy sword guard reacts slowly and doesn't match the player's sword</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-medium">Medium</span> <span>AI / Animation</span></p>
+<h4>Prerequisites</h4><p>Hit the green button at the arena entrance to start the fight.</p>
+<h4>Steps to reproduce</h4><ol><li>Move your sword to several different guard positions.</li><li>Watch how the enemy's sword reacts.</li></ol>
+</div><figure><img src="assets/evidence/sword-enemy-guard.jpg" width="400" height="225" loading="lazy" alt="The enemy across the arena holding its sword upright while the player&#x27;s sword points forward"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The enemy turns its sword relative to yours but moves very slowly, so its guard never matches your sword's position.</p></div><div><h4>Expected result</h4><p>The enemy guard follows the player's sword closely enough to be read as a block.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
+</article>
+</section>
+<section class="game" id="crabvania" aria-labelledby="h-crabvania">
+<header><h2 id="h-crabvania">Crabvania</h2><p>2D action platformer prototype. Focus of the session: platforming physics, collider accuracy for terrain and enemies, and the item system.</p><dl class="facts"><div><dt>Developer</dt><dd>iplona</dd></div><div><dt>Build</dt><dd>17.07.2024</dd></div><div><dt>Tested on</dt><dd>07.12.2026, 90 minute session</dd></div><div><dt>Platform</dt><dd>PC (Windows), mouse and keyboard</dd></div><div><dt>Game page</dt><dd><a href="https://iplona.itch.io/crabvania">Open on itch.io</a></dd></div></dl></header>
+<article class="report" id="crabvania-staircase">
+<h3>[Physics] Player slowly slides down staircases after landing on them</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-medium">Medium</span> <span>Physics / Movement</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>In the first section, jump over the pit onto the second staircase.</li><li>Let go of all input after landing.</li></ol>
+</div><figure><img src="assets/evidence/crabvania-staircase.jpg" width="400" height="225" loading="lazy" alt="The crab player character on a staircase beside a pit"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The player slowly slides backward down the stairs. This happens on every staircase in the game.</p></div><div><h4>Expected result</h4><p>The player stays where they landed until there is new input.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="crabvania-platform-collider">
+<h3>[Collision] Platform colliders are larger than the platform art</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Collision</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Jump toward the edge of any platform, or under one, and watch where the player is stopped.</li></ol>
+</div><figure><img src="assets/evidence/crabvania-platform-collider.jpg" width="400" height="225" loading="lazy" alt="The crab player character near the edge of a platform"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The player collides with empty space around the platforms, which makes some jumps hard and some platforms impossible to reach.</p></div><div><h4>Expected result</h4><p>Platform colliders match the visible platform edges.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="crabvania-enemy-hitbox">
+<h3>[Collision] Enemy attack hitboxes extend beyond the enemy sprite</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Collision / Combat</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Go to the first enemy.</li><li>Stand just outside the reach of its sprite and let it attack.</li></ol>
+</div><figure><img src="assets/evidence/crabvania-enemy-hitbox.jpg" width="400" height="225" loading="lazy" alt="The crab player character standing next to the first enemy"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The player takes damage from a distance where the attack visibly doesn't reach. The enemy's hurtbox is also hard to hit.</p></div><div><h4>Expected result</h4><p>Enemy hitboxes and hurtboxes match the sprite and attack animation.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="crabvania-item-select">
+<h3>[Suggestion] Items can be selected two ways (Q to cycle, number keys 1–3)</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-suggestion">Suggestion</span> <span>UX / Design feedback</span></p>
+<h4>Prerequisites</h4><p>Collect all items in the game.</p>
+<h4>Steps to reproduce</h4><ol><li>Press Q to cycle through the items.</li><li>Press 1, 2 or 3 on the numpad to select an item directly.</li></ol>
+</div><figure><img src="assets/evidence/crabvania-item-select.jpg" width="400" height="225" loading="lazy" alt="The crab player character standing on a ledge during the item test"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>Both selection methods work at the same time.</p></div><div><h4>Expected result</h4><p>Possibly intended. Flagged so the design team can confirm whether both methods should stay, and that both are shown on the HUD.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
+</article>
+</section>
+<section class="game" id="strawberry" aria-labelledby="h-strawberry">
+<header><h2 id="h-strawberry">Strawberry Lands</h2><p>3D platformer prototype. Focus of the session: player state transitions (idle, jump, fall, attack) and ground detection.</p><dl class="facts"><div><dt>Developer</dt><dd>Yume</dd></div><div><dt>Build</dt><dd>07.03.2026</dd></div><div><dt>Tested on</dt><dd>07.12.2026, 50 minute session</dd></div><div><dt>Platform</dt><dd>PC (Windows), mouse and keyboard</dd></div><div><dt>Game page</dt><dd><a href="https://yume-melody.itch.io/strawberry-land-early-prototype">Open on itch.io</a></dd></div></dl></header>
+<article class="report" id="strawberry-fence">
+<h3>[Movement] Player gets stuck in the falling state after landing on the fence</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-high">High</span> <span>Movement / State</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Jump onto the fence on the starting platform.</li></ol>
+</div><figure><img src="assets/evidence/strawberry-fence.jpg" width="400" height="225" loading="lazy" alt="The strawberry character on the fence at the edge of the starting platform"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The player stays in the falling animation while standing on the fence. The only way out is to drop off the map.</p></div><div><h4>Expected result</h4><p>The player switches to idle after landing on the fence.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="strawberry-hold-jump">
+<h3>[Input] Holding Space makes the player jump repeatedly</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-low">Low</span> <span>Input / Movement</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Press and hold the Space key.</li></ol>
+</div></div>
+<div class="results"><div><h4>Current result</h4><p>The player keeps jumping for as long as Space is held.</p></div><div><h4>Expected result</h4><p>One jump per key press, after which the player returns to idle. (If auto-jump is intended, close this as by design.)</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
+</article>
+<article class="report" id="strawberry-attack">
+<h3>[Combat] Holding Z keeps the character in the attack state</h3>
+<div class="body"><div class="main">
+<p class="meta"><span class="sev sev-medium">Medium</span> <span>Combat / State</span></p>
+<h4>Prerequisites</h4><p>None.</p>
+<h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Press and hold the Z key.</li></ol>
+</div><figure><img src="assets/evidence/strawberry-attack.jpg" width="400" height="225" loading="lazy" alt="The strawberry character on the starting platform, with on-screen controls reading space to jump, z to attack, x to dash"></figure></div>
+<div class="results"><div><h4>Current result</h4><p>The character never leaves the attack state while Z is held.</p></div><div><h4>Expected result</h4><p>One attack per key press, after which the character returns to idle.</p></div></div>
+<dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
+</article>
+</section>
+</main>
+<footer><div class="wrap"><p>Toma Ciobotenco</p><p><a href="mailto:tomaciobotenco@gmail.com">tomaciobotenco@gmail.com</a></p></div></footer>
+<script>
+const box=document.querySelector('.filter');box.hidden=false;
+box.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!!b.dataset.f&&r.dataset.sev!==b.dataset.f);});
+</script>
+</body>
+</html>
