@@ -67,7 +67,7 @@ summary{cursor:pointer;font-weight:600;color:var(--link)}
 .main h4{margin-top:1.1rem}
 ol{padding-left:1.3rem}li{padding-left:.25rem;margin-top:.2rem}
 figure{flex:0 0 400px;max-width:400px;margin-top:.4rem}
-img{display:block;width:100%;height:auto}
+video{display:block;width:100%;height:auto;background:var(--ink)}
 figcaption{margin-top:.5rem;color:var(--soft);font-size:1rem}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2.5rem;margin-top:1.5rem}
 .results>div{border-top:3px solid var(--high);padding-top:.6rem}

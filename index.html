@@ -49,7 +49,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Camera / Input</span></p>
 <h4>Prerequisites</h4><p>None. Reproducible right after launch.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game and wait in the starting area.</li><li>Move the mouse quickly up and down along the Y axis about 5 times.</li><li>Stop moving the mouse and look at the camera angle.</li></ol>
-</div></div>
+</div><figure><video src="assets/evidence/sword-camera-drift.mp4" poster="assets/evidence/sword-camera-drift.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the view ends up pointing at the ground after rapid vertical mouse movement"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The camera points lower after each fast movement and can't be brought back to its starting angle. If you keep repeating it, the camera ends up looking down at the ground.</p></div><div><h4>Expected result</h4><p>Camera pitch stays within its limits and returns to the angle the player aims at.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
 </article>
@@ -59,7 +59,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Collision</span></p>
 <h4>Prerequisites</h4><p>Enter the arena (hit the green button at the entrance).</p>
 <h4>Steps to reproduce</h4><ol><li>Swing the sword at the enemy with normal-length mouse movements.</li><li>Then move the cursor to a top corner and swing quickly to the opposite corner.</li></ol>
-</div><figure><img src="assets/evidence/sword-hit-registration.jpg" width="400" height="225" loading="lazy" alt="First-person view in the arena with the player&#x27;s sword raised and the enemy a few steps away"></figure></div>
+</div><figure><video src="assets/evidence/sword-hit-registration.mp4" poster="assets/evidence/sword-hit-registration.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the player swings at the enemy in the arena and then dies"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>Normal swings register no hits. Only a fast corner-to-corner swing registers a hit.</p></div><div><h4>Expected result</h4><p>Any swing that visibly connects with the enemy registers a hit.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
 </article>
@@ -69,7 +69,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Animation / Combat</span></p>
 <h4>Prerequisites</h4><p>Hit the green button at the arena entrance to start the fight.</p>
 <h4>Steps to reproduce</h4><ol><li>Stand within the enemy's reach.</li><li>Wait for the enemy to attack.</li></ol>
-</div><figure><img src="assets/evidence/sword-hit-registration.jpg" width="400" height="225" loading="lazy" alt="First-person view in the arena with the enemy standing within reach of the player"><figcaption>Same evidence as the previous report, because it exposes this bug too.</figcaption></figure></div>
+</div><figure><video src="assets/evidence/sword-hit-registration.mp4" poster="assets/evidence/sword-hit-registration.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the player swings at the enemy in the arena and then dies"></video><figcaption>Same evidence as the previous report, because it exposes this bug too.</figcaption></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player loses health, but the enemy plays no attack animation or motion, so the player gets no warning and can't react.</p></div><div><h4>Expected result</h4><p>Each enemy attack plays a readable wind-up and swing before damage is dealt.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
 </article>
@@ -79,7 +79,7 @@
 <p class="meta"><span class="sev sev-medium">Medium</span> <span>AI / Animation</span></p>
 <h4>Prerequisites</h4><p>Hit the green button at the arena entrance to start the fight.</p>
 <h4>Steps to reproduce</h4><ol><li>Move your sword to several different guard positions.</li><li>Watch how the enemy's sword reacts.</li></ol>
-</div><figure><img src="assets/evidence/sword-enemy-guard.jpg" width="400" height="225" loading="lazy" alt="The enemy across the arena holding its sword upright while the player&#x27;s sword points forward"></figure></div>
+</div><figure><video src="assets/evidence/sword-enemy-guard.mp4" poster="assets/evidence/sword-enemy-guard.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the player moves the sword between positions while the enemy&#x27;s guard lags behind"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The enemy turns its sword relative to yours but moves very slowly, so its guard never matches your sword's position.</p></div><div><h4>Expected result</h4><p>The enemy guard follows the player's sword closely enough to be read as a block.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>10th of February 2024 build, PC (Windows)</dd></div></dl>
 </article>
@@ -92,7 +92,7 @@
 <p class="meta"><span class="sev sev-medium">Medium</span> <span>Physics / Movement</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>In the first section, jump over the pit onto the second staircase.</li><li>Let go of all input after landing.</li></ol>
-</div><figure><img src="assets/evidence/crabvania-staircase.jpg" width="400" height="225" loading="lazy" alt="The crab player character on a staircase beside a pit"></figure></div>
+</div><figure><video src="assets/evidence/crabvania-staircase.mp4" poster="assets/evidence/crabvania-staircase.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the crab slides down a staircase after landing on it"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player slowly slides backward down the stairs. This happens on every staircase in the game.</p></div><div><h4>Expected result</h4><p>The player stays where they landed until there is new input.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
 </article>
@@ -102,7 +102,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Collision</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Jump toward the edge of any platform, or under one, and watch where the player is stopped.</li></ol>
-</div><figure><img src="assets/evidence/crabvania-platform-collider.jpg" width="400" height="225" loading="lazy" alt="The crab player character near the edge of a platform"></figure></div>
+</div><figure><video src="assets/evidence/crabvania-platform-collider.mp4" poster="assets/evidence/crabvania-platform-collider.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the crab jumps around platforms in the first area"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player collides with empty space around the platforms, which makes some jumps hard and some platforms impossible to reach.</p></div><div><h4>Expected result</h4><p>Platform colliders match the visible platform edges.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
 </article>
@@ -112,7 +112,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Collision / Combat</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Go to the first enemy.</li><li>Stand just outside the reach of its sprite and let it attack.</li></ol>
-</div><figure><img src="assets/evidence/crabvania-enemy-hitbox.jpg" width="400" height="225" loading="lazy" alt="The crab player character standing next to the first enemy"></figure></div>
+</div><figure><video src="assets/evidence/crabvania-enemy-hitbox.mp4" poster="assets/evidence/crabvania-enemy-hitbox.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the crab loses health near the first enemy"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player takes damage from a distance where the attack visibly doesn't reach. The enemy's hurtbox is also hard to hit.</p></div><div><h4>Expected result</h4><p>Enemy hitboxes and hurtboxes match the sprite and attack animation.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
 </article>
@@ -122,7 +122,7 @@
 <p class="meta"><span class="sev sev-suggestion">Suggestion</span> <span>UX / Design feedback</span></p>
 <h4>Prerequisites</h4><p>Collect all items in the game.</p>
 <h4>Steps to reproduce</h4><ol><li>Press Q to cycle through the items.</li><li>Press 1, 2 or 3 on the numpad to select an item directly.</li></ol>
-</div><figure><img src="assets/evidence/crabvania-item-select.jpg" width="400" height="225" loading="lazy" alt="The crab player character standing on a ledge during the item test"></figure></div>
+</div><figure><video src="assets/evidence/crabvania-item-select.mp4" poster="assets/evidence/crabvania-item-select.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the crab stands on a platform while items are switched"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>Both selection methods work at the same time.</p></div><div><h4>Expected result</h4><p>Possibly intended. Flagged so the design team can confirm whether both methods should stay, and that both are shown on the HUD.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>17.07.2024 version, PC (Windows)</dd></div></dl>
 </article>
@@ -135,7 +135,7 @@
 <p class="meta"><span class="sev sev-high">High</span> <span>Movement / State</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Jump onto the fence on the starting platform.</li></ol>
-</div><figure><img src="assets/evidence/strawberry-fence.jpg" width="400" height="225" loading="lazy" alt="The strawberry character on the fence at the edge of the starting platform"></figure></div>
+</div><figure><video src="assets/evidence/strawberry-fence.mp4" poster="assets/evidence/strawberry-fence.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the character stays in the rolling fall animation on top of the fence"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player stays in the falling animation while standing on the fence. The only way out is to drop off the map.</p></div><div><h4>Expected result</h4><p>The player switches to idle after landing on the fence.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
 </article>
@@ -145,7 +145,7 @@
 <p class="meta"><span class="sev sev-low">Low</span> <span>Input / Movement</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Press and hold the Space key.</li></ol>
-</div></div>
+</div><figure><video src="assets/evidence/strawberry-hold-jump.mp4" poster="assets/evidence/strawberry-hold-jump.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the character jumps over and over while Space is held"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The player keeps jumping for as long as Space is held.</p></div><div><h4>Expected result</h4><p>One jump per key press, after which the player returns to idle. (If auto-jump is intended, close this as by design.)</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
 </article>
@@ -155,7 +155,7 @@
 <p class="meta"><span class="sev sev-medium">Medium</span> <span>Combat / State</span></p>
 <h4>Prerequisites</h4><p>None.</p>
 <h4>Steps to reproduce</h4><ol><li>Launch the game.</li><li>Press and hold the Z key.</li></ol>
-</div><figure><img src="assets/evidence/strawberry-attack.jpg" width="400" height="225" loading="lazy" alt="The strawberry character on the starting platform, with on-screen controls reading space to jump, z to attack, x to dash"></figure></div>
+</div><figure><video src="assets/evidence/strawberry-attack.mp4" poster="assets/evidence/strawberry-attack.jpg" width="400" height="224" controls muted loop playsinline preload="none" aria-label="Evidence clip: the character keeps swinging a hammer while Z is held"></video></figure></div>
 <div class="results"><div><h4>Current result</h4><p>The character never leaves the attack state while Z is held.</p></div><div><h4>Expected result</h4><p>One attack per key press, after which the character returns to idle.</p></div></div>
 <dl class="foot"><div><dt>Reproducibility</dt><dd>10/10 attempts</dd></div><div><dt>Build / Platform</dt><dd>07.03.2026, PC (Windows)</dd></div></dl>
 </article>
